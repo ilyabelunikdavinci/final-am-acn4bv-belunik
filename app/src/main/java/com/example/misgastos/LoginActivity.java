@@ -1,6 +1,10 @@
 package com.example.misgastos;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,17 +12,63 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class LoginActivity extends AppCompatActivity {
+    EditText edEmail;
+    EditText edPassword;
+    Button btnIngresar;
+    Button btnRegistrarse;
+
+    FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
+        edEmail = findViewById(R.id.edEmail);
+        edPassword = findViewById(R.id.edPassword);
+        btnIngresar = findViewById(R.id.btnIngresar);
+        btnRegistrarse = findViewById(R.id.btnRegistrarse);
+        auth = FirebaseAuth.getInstance();
+        btnRegistrarse.setOnClickListener(v -> registrarUsuario());
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+    private void registrarUsuario() {
+        String email = edEmail.getText().toString().trim();
+        String password = edPassword.getText().toString();
+
+        if (email.isEmpty()) {
+            edEmail.setError("Escribí tu e-mail");
+            return;
+        }
+        if (password.isEmpty()) {
+            edPassword.setError("Escribí tu contraseña");
+            return;
+        }
+        if (password.length()<6) {
+            edPassword.setError("La contraseña debe tener al menos 6 caracteres");
+            return;
+        }
+        auth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        // registro exitoso
+                        Toast.makeText(this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        // hubo un error al registrar
+                        String mensaje = task.getException().getMessage();
+                        Toast.makeText(this, "Error: " + mensaje, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 }
