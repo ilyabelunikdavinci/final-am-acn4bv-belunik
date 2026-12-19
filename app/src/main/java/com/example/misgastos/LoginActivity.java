@@ -41,6 +41,18 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
     }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // si el usuario ya inició sesión, ir directo a la pantalla principal
+        if (auth.getCurrentUser() != null) {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        }
+    }
+
     private void registrarUsuario() {
         String email = edEmail.getText().toString().trim();
         String password = edPassword.getText().toString();
