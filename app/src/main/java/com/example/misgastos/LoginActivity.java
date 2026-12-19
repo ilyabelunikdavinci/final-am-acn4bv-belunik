@@ -33,6 +33,7 @@ public class LoginActivity extends AppCompatActivity {
         btnRegistrarse = findViewById(R.id.btnRegistrarse);
         auth = FirebaseAuth.getInstance();
         btnRegistrarse.setOnClickListener(v -> registrarUsuario());
+        btnIngresar.setOnClickListener(v -> ingresarUsuario());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -71,4 +72,30 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 });
     }
-}
+    private void ingresarUsuario() {
+        String email = edEmail.getText().toString().trim();
+        String password = edPassword.getText().toString();
+
+        if (email.isEmpty()) {
+            edEmail.setError("Escribí tu e-mail");
+            return;
+        }
+        if (password.isEmpty()) {
+            edPassword.setError("Escribí tu contraseña");
+            return;
+        }
+        auth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        // inicio de sesión exitoso
+                        Toast.makeText(this, "Bienvenido", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        // error al iniciar sesión
+                        String mensaje = task.getException().getMessage();
+                        Toast.makeText(this, "Error: " + mensaje, Toast.LENGTH_LONG).show();
+                    }
+                });
+}   }
