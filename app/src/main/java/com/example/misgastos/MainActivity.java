@@ -20,6 +20,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 import java.util.Locale;
 import java.util.ArrayList;
 
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
     Spinner spCategoria;
     Button btnAdd;
     Button btnResumen;
+    Button btnCerrarSesion;
     EditText edDescription;
     EditText edAmount;
     EditText edComentario;
@@ -91,6 +94,16 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("montos", montos);
             intent.putExtra("total", total);
             startActivity(intent);
+        });
+
+
+        btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+        btnCerrarSesion.setOnClickListener(v -> {
+            // cerrar la sesión y volver a la pantalla de login
+            FirebaseAuth.getInstance().signOut();
+            Intent intent = new Intent(this, LoginActivity.class);
+            startActivity(intent);
+            finish();
         });
 
 
