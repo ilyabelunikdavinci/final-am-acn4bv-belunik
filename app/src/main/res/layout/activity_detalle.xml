@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/espacio_grande">
+
+    <!-- Encabezado -->
+    <TextView
+        android:id="@+id/txtTituloDetalle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_detalle"
+        android:textSize="@dimen/texto_titulo"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Campos del gasto -->
+    <EditText
+        android:id="@+id/edDescripcionDetalle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_grande"
+        android:hint="@string/hint_descripcion"
+        android:inputType="text"
+        android:autofillHints="none"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloDetalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/edMontoDetalle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_normal"
+        android:hint="@string/hint_monto"
+        android:inputType="numberDecimal"
+        android:digits="0123456789.,"
+        android:autofillHints="none"
+        app:layout_constraintTop_toBottomOf="@id/edDescripcionDetalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/txtLabelCategoria"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_categoria"
+        android:textSize="@dimen/texto_normal"
+        app:layout_constraintTop_toTopOf="@id/spCategoriaDetalle"
+        app:layout_constraintBottom_toBottomOf="@id/spCategoriaDetalle"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Spinner
+        android:id="@+id/spCategoriaDetalle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_medio"
+        android:layout_marginStart="@dimen/espacio_chico"
+        app:layout_constraintTop_toBottomOf="@id/edMontoDetalle"
+        app:layout_constraintStart_toEndOf="@id/txtLabelCategoria"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/edComentarioDetalle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_medio"
+        android:hint="@string/hint_comentario"
+        android:inputType="text"
+        android:autofillHints="none"
+        app:layout_constraintTop_toBottomOf="@id/spCategoriaDetalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Botones -->
+    <Button
+        android:id="@+id/btnGuardarCambios"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_extra"
+        android:text="@string/btn_guardar_cambios"
+        app:layout_constraintTop_toBottomOf="@id/edComentarioDetalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnEliminar"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:text="@string/btn_eliminar"
+        android:textColor="@color/rojo_error"
+        app:strokeColor="@color/rojo_error"
+        app:layout_constraintTop_toBottomOf="@id/btnGuardarCambios"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnVolverDetalle"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_volver"
+        app:layout_constraintTop_toBottomOf="@id/btnEliminar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

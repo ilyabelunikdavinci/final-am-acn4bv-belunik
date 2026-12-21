@@ -15,6 +15,7 @@
 
     <!-- Pantalla principal -->
     <string name="desc_icono_gastos">Icono de gastos</string>
+    <string name="desc_avatar">Avatar del usuario</string>
     <string name="subtitulo_gastos_mes">Gastos del mes</string>
     <string name="total_inicial">$ 0,00</string>
     <string name="hint_descripcion">Descripción</string>
@@ -41,6 +42,18 @@
     <string name="btn_volver">Volver</string>
     <string name="msg_sin_gastos">Todavía no hay gastos cargados</string>
     <string name="formato_categoria_porcentaje">%1$s (%2$d%%)</string>
+
+    <!-- Pantalla de detalle -->
+    <string name="titulo_detalle">Detalle del gasto</string>
+    <string name="btn_guardar_cambios">Guardar cambios</string>
+    <string name="btn_eliminar">Eliminar gasto</string>
+    <string name="msg_gasto_actualizado">Gasto actualizado</string>
+    <string name="msg_gasto_eliminado">Gasto eliminado</string>
+    <string name="msg_error_actualizar">Error al actualizar: %1$s</string>
+    <string name="msg_error_eliminar">Error al eliminar: %1$s</string>
+    <string name="confirmar_eliminar_titulo">¿Eliminar este gasto?</string>
+    <string name="confirmar_eliminar_mensaje">Esta acción no se puede deshacer.</string>
+    <string name="btn_cancelar">Cancelar</string>
 
     <string-array name="categorias">
         <item>Comida</item>

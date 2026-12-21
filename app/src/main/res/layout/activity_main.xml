@@ -11,6 +11,15 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="@dimen/espacio_grande">
+
+        <!-- Avatar del usuario, cargado desde una URL con Glide -->
+        <ImageView
+            android:id="@+id/imgAvatar"
+            android:layout_width="@dimen/icono_medio"
+            android:layout_height="@dimen/icono_medio"
+            android:layout_gravity="end"
+            android:contentDescription="@string/desc_avatar" />
+
         <ImageView
             android:layout_width="@dimen/icono_medio"
             android:layout_height="@dimen/icono_medio"

@@ -1,5 +1,6 @@
 package com.example.misgastos;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.content.Intent;
 import android.util.TypedValue;
@@ -9,6 +10,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,11 +18,14 @@ import android.widget.Toast;
 import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -33,6 +38,10 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
     // posición de "Otros" en R.array.categorias (empieza en 0)
     private static final int POSICION_OTROS = 6;
+
+    // servicio que genera una imagen con las iniciales del nombre
+    private static final String URL_AVATAR =
+            "https://ui-avatars.com/api/?background=2E7D32&color=FFFFFF&size=128&name=";
     Spinner spCategoria;
     Button btnAdd;
     Button btnResumen;
@@ -45,6 +54,10 @@ public class MainActivity extends AppCompatActivity {
 
     FirebaseFirestore db;
     String uid;
+
+
+    // abre la pantalla de detalle y espera su resultado
+    ActivityResultLauncher<Intent> detalleLauncher;
 
     double total = 0;
 
@@ -118,6 +131,24 @@ public class MainActivity extends AppCompatActivity {
             finish();
         });
 
+        // cuando el detalle devuelve RESULT_OK (se editó o eliminó), recargar la lista
+        detalleLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                resultado -> {
+                    if (resultado.getResultCode() == RESULT_OK) {
+                        recargarGastos();
+                    }
+                });
+        // cargar el avatar del usuario desde una URL con Glide
+        ImageView imgAvatar = findViewById(R.id.imgAvatar);
+        String email = FirebaseAuth.getInstance().getCurrentUser().getEmail();
+        String nombre = email.split("@")[0];
+        Glide.with(this)
+                .load(URL_AVATAR + Uri.encode(nombre))
+                .circleCrop()
+                .placeholder(R.drawable.baseline_account_balance_wallet_24)
+                .into(imgAvatar);
+
         cargarGastos();
 
 
@@ -159,13 +190,16 @@ public class MainActivity extends AppCompatActivity {
 
         String comentario = edComentario.getText().toString().trim();
         Gasto gasto = new Gasto(categoria, description, comentario, amount, System.currentTimeMillis());
-        mostrarGasto(gasto);
 
         // guardar el gasto en Firestore, en la carpeta del usuario
         db.collection("usuarios").document(uid).collection("gastos")
                 .add(gasto)
-                .addOnSuccessListener(ref ->
-                        Toast.makeText(this, getString(R.string.msg_gasto_guardado), Toast.LENGTH_SHORT).show())
+                .addOnSuccessListener(ref -> {
+                    // Firestore creó el documento: guardar su id y mostrar el gasto
+                    gasto.setId(ref.getId());
+                    mostrarGasto(gasto);
+                    Toast.makeText(this, getString(R.string.msg_gasto_guardado), Toast.LENGTH_SHORT).show();
+                })
                 .addOnFailureListener(e ->
                         Toast.makeText(this, getString(R.string.msg_error_guardar, e.getMessage()) + e.getMessage(), Toast.LENGTH_LONG).show());
 
@@ -203,10 +237,27 @@ public class MainActivity extends AppCompatActivity {
         movimiento.setPadding(0, espacio, 0, espacio);
         layoutMovimientos.addView(movimiento);
 
+        // al tocar el gasto, abrir la pantalla de detalle
+        movimiento.setOnClickListener(v -> {
+            Intent intent = new Intent(this, DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_GASTO, gasto);
+            detalleLauncher.launch(intent);
+        });
+
         listaCategorias.add(gasto.getCategoria());
         listaMontos.add(gasto.getMonto());
         total = total + gasto.getMonto();
         txtTotal.setText(formatear(total));
+    }
+
+    private void recargarGastos() {
+        // vaciar la lista en pantalla y los totales, y volver a leer de Firestore
+        layoutMovimientos.removeAllViews();
+        listaCategorias.clear();
+        listaMontos.clear();
+        total = 0;
+        txtTotal.setText(formatear(total));
+        cargarGastos();
     }
 
     private String formatear(double valor) {
