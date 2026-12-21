@@ -10,13 +10,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="@dimen/espacio_grande">
         <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/icono_medio"
+            android:layout_height="@dimen/icono_medio"
             app:tint="@color/verde_primario"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="@dimen/espacio_chico"
             android:src="@drawable/baseline_account_balance_wallet_24"
             android:contentDescription="@string/desc_icono_gastos"/>
 
@@ -25,16 +25,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
-            android:textSize="28sp"
+            android:textSize="@dimen/texto_titulo"
             android:textStyle="bold" />
 
         <!-- Subtítulo -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="@dimen/espacio_grande"
             android:text="@string/subtitulo_gastos_mes"
-            android:textSize="18sp" />
+            android:textSize="@dimen/texto_subtitulo" />
 
         <!-- Total de gastos -->
         <TextView
@@ -42,7 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/total_inicial"
-            android:textSize="32sp"
+            android:textSize="@dimen/texto_total"
             android:textStyle="bold" />
 
         <EditText
@@ -57,7 +57,7 @@
             android:id="@+id/edAmount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/espacio_normal"
             android:hint="@string/hint_monto"
             android:inputType="numberDecimal"
             android:digits="0123456789.,"
@@ -69,26 +69,26 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="@dimen/espacio_medio">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/label_categoria"
-                android:textSize="16sp" />
+                android:textSize="@dimen/texto_normal" />
 
             <Spinner
                 android:id="@+id/spCategoria"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp" />
+                android:layout_marginStart="@dimen/espacio_chico" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/moneda_ars"
-                android:textSize="16sp"
+                android:textSize="@dimen/texto_normal"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -98,7 +98,7 @@
             android:id="@+id/edComentario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/espacio_chico"
             android:hint="@string/hint_comentario"
             android:inputType="text"
             android:visibility="gone" />
@@ -108,7 +108,7 @@
             android:id="@+id/btnAdd"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/espacio_medio"
             android:text="@string/btn_agregar_gasto"/>
 
         <!-- Botón para ir a la segunda pantalla -->
@@ -117,7 +117,7 @@
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/espacio_chico"
             android:text="@string/btn_ver_resumen"/>
 
         <!-- Botón para cerrar la sesión -->
@@ -132,9 +132,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/espacio_extra"
             android:text="@string/titulo_movimientos"
-            android:textSize="20sp"
+            android:textSize="@dimen/texto_seccion"
             android:textStyle="bold" />
 
         <!-- Lista desplazable -->
@@ -142,7 +142,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="@dimen/espacio_medio">
 
             <LinearLayout
                 android:id="@+id/layoutMovimientos"

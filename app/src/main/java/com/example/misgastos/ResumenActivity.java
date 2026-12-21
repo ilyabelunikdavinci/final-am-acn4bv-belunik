@@ -1,6 +1,7 @@
 package com.example.misgastos;
 
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.ImageView;
 import android.widget.Button;
@@ -37,6 +38,11 @@ public class ResumenActivity extends AppCompatActivity {
         LinearLayout layoutResumen = findViewById(R.id.layoutResumen);
         Button btnVolver = findViewById(R.id.btnVolver);
 
+        // tamaños tomados de dimens.xml
+        float textoNormal = getResources().getDimension(R.dimen.texto_normal);
+        int espacioChico = getResources().getDimensionPixelSize(R.dimen.espacio_chico);
+        int espacioExtra = getResources().getDimensionPixelSize(R.dimen.espacio_extra);
+
         // 1. Obtener los datos enviados desde la pantalla principal
         ArrayList<String> categorias = getIntent().getStringArrayListExtra(EXTRA_CATEGORIAS);
         double[] montos = getIntent().getDoubleArrayExtra(EXTRA_MONTOS);
@@ -48,7 +54,7 @@ public class ResumenActivity extends AppCompatActivity {
         if (categorias == null || categorias.isEmpty()) {
             TextView vacio = new TextView(this);
             vacio.setText(getString(R.string.msg_sin_gastos));;
-            vacio.setTextSize(16);
+            vacio.setTextSize(TypedValue.COMPLEX_UNIT_PX, textoNormal);
             layoutResumen.addView(vacio);
         } else {
             // 3. Sumar los montos por categoría
@@ -68,12 +74,12 @@ public class ResumenActivity extends AppCompatActivity {
                 // Fila: «Comida (40%)  ........  $ 1.200,00»
                 LinearLayout filaLayout = new LinearLayout(this);
                 filaLayout.setOrientation(LinearLayout.HORIZONTAL);
-                filaLayout.setPadding(0, 24, 0, 4);
+                filaLayout.setPadding(0, espacioExtra, 0, espacioChico);
                 filaLayout.setGravity(Gravity.CENTER_VERTICAL);
 
                 ImageView icono = new ImageView(this);
                 icono.setImageResource(obtenerIcono(cat));
-                int tam = (int) (24 * getResources().getDisplayMetrics().density);
+                int tam = getResources().getDimensionPixelSize(R.dimen.icono_chico);
                 LinearLayout.LayoutParams paramsIcono = new LinearLayout.LayoutParams(tam, tam);
                 paramsIcono.setMarginEnd(tam / 2);
                 icono.setLayoutParams(paramsIcono);
@@ -81,13 +87,13 @@ public class ResumenActivity extends AppCompatActivity {
 
                 TextView txtCat = new TextView(this);
                 txtCat.setText(getString(R.string.formato_categoria_porcentaje, cat, porcentaje));
-                txtCat.setTextSize(16);
+                txtCat.setTextSize(TypedValue.COMPLEX_UNIT_PX, textoNormal);
                 txtCat.setLayoutParams(new LinearLayout.LayoutParams(
                         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
 
                 TextView txtSuma = new TextView(this);
                 txtSuma.setText(formatear(suma));
-                txtSuma.setTextSize(16);
+                txtSuma.setTextSize(TypedValue.COMPLEX_UNIT_PX, textoNormal);
 
                 filaLayout.addView(txtCat);
                 filaLayout.addView(txtSuma);

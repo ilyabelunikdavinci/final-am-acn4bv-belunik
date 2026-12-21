@@ -2,6 +2,7 @@ package com.example.misgastos;
 
 import android.os.Bundle;
 import android.content.Intent;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.AdapterView;
 
@@ -197,8 +198,9 @@ public class MainActivity extends AppCompatActivity {
 
         TextView movimiento = new TextView(this);
         movimiento.setText(linea + "    " + formatear(gasto.getMonto()));
-        movimiento.setTextSize(16);
-        movimiento.setPadding(0, 8, 0, 8);
+        movimiento.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.texto_normal));
+        int espacio = getResources().getDimensionPixelSize(R.dimen.espacio_chico);
+        movimiento.setPadding(0, espacio, 0, espacio);
         layoutMovimientos.addView(movimiento);
 
         listaCategorias.add(gasto.getCategoria());

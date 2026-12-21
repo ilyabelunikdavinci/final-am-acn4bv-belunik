@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Márgenes y espacios -->
+    <dimen name="espacio_chico">8dp</dimen>
+    <dimen name="espacio_medio">12dp</dimen>
+    <dimen name="espacio_normal">16dp</dimen>
+    <dimen name="espacio_grande">20dp</dimen>
+    <dimen name="espacio_extra">24dp</dimen>
+    <dimen name="margen_lateral">32dp</dimen>
+    <dimen name="margen_superior_login">64dp</dimen>
+
+    <!-- Tamaños de texto -->
+    <dimen name="texto_normal">16sp</dimen>
+    <dimen name="texto_subtitulo">18sp</dimen>
+    <dimen name="texto_seccion">20sp</dimen>
+    <dimen name="texto_titulo">28sp</dimen>
+    <dimen name="texto_total">32sp</dimen>
+
+    <!-- Íconos -->
+    <dimen name="icono_chico">24dp</dimen>
+    <dimen name="icono_medio">48dp</dimen>
+    <dimen name="icono_grande">96dp</dimen>
+</resources>
