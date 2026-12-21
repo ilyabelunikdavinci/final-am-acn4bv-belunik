@@ -21,6 +21,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.util.Locale;
 import java.util.ArrayList;
@@ -37,6 +39,9 @@ public class MainActivity extends AppCompatActivity {
     TextView txtTotal;
     LinearLayout layoutMovimientos;
 
+    FirebaseFirestore db;
+    String uid;
+
     double total = 0;
 
     ArrayList<String> listaCategorias = new ArrayList<>();
@@ -47,6 +52,10 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+
+        db = FirebaseFirestore.getInstance();
+        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
 
         spCategoria = findViewById(R.id.spCategoria);
@@ -106,6 +115,16 @@ public class MainActivity extends AppCompatActivity {
             finish();
         });
 
+        btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+        btnCerrarSesion.setOnClickListener(v -> {
+            // cerrar la sesión y volver a la pantalla de login
+            FirebaseAuth.getInstance().signOut();
+            Intent intent = new Intent(this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        });
+
+        cargarGastos();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -141,28 +160,55 @@ public class MainActivity extends AppCompatActivity {
 
         String categoria = spCategoria.getSelectedItem().toString();
 
-        TextView movimiento = new TextView(this);
         String comentario = edComentario.getText().toString().trim();
-        String linea = categoria + " · " + description;
-        if (!comentario.isEmpty()) {
-            linea = linea + " (" + comentario + ")";
-        }
-        movimiento.setText(linea + "    " + formatear(amount));
-        movimiento.setTextSize(16);
-        movimiento.setPadding(0, 8, 0, 8);
-        layoutMovimientos.addView(movimiento);
+        Gasto gasto = new Gasto(categoria, description, comentario, amount, System.currentTimeMillis());
+        mostrarGasto(gasto);
 
-        listaCategorias.add(categoria);
-        listaMontos.add(amount);
-        total = total + amount;
-        txtTotal.setText(formatear(total));
-
-        Toast.makeText(this, "Gasto agregado", Toast.LENGTH_SHORT).show();
+        // guardar el gasto en Firestore, en la carpeta del usuario
+        db.collection("usuarios").document(uid).collection("gastos")
+                .add(gasto)
+                .addOnSuccessListener(ref ->
+                        Toast.makeText(this, "Gasto guardado", Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Error al guardar: " + e.getMessage(), Toast.LENGTH_LONG).show());
 
         edDescription.setText("");
         edAmount.setText("");
         edComentario.setText("");
         spCategoria.setSelection(0);
+    }
+
+    private void cargarGastos() {
+        // traer todos los gastos del usuario desde Firestore, ordenados por fecha
+        db.collection("usuarios").document(uid).collection("gastos")
+                .orderBy("fecha")
+                .get()
+                .addOnSuccessListener(resultado -> {
+                    for (QueryDocumentSnapshot doc : resultado) {
+                        Gasto gasto = doc.toObject(Gasto.class);
+                        mostrarGasto(gasto);
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Error al cargar: " + e.getMessage(), Toast.LENGTH_LONG).show());
+    }
+
+    private void mostrarGasto(Gasto gasto) {
+        String linea = gasto.getCategoria() + " · " + gasto.getDescripcion();
+        if (gasto.getComentario() != null && !gasto.getComentario().isEmpty()) {
+            linea = linea + " (" + gasto.getComentario() + ")";
+        }
+
+        TextView movimiento = new TextView(this);
+        movimiento.setText(linea + "    " + formatear(gasto.getMonto()));
+        movimiento.setTextSize(16);
+        movimiento.setPadding(0, 8, 0, 8);
+        layoutMovimientos.addView(movimiento);
+
+        listaCategorias.add(gasto.getCategoria());
+        listaMontos.add(gasto.getMonto());
+        total = total + gasto.getMonto();
+        txtTotal.setText(formatear(total));
     }
 
     private String formatear(double valor) {
