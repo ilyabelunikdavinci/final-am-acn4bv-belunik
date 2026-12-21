@@ -12,6 +12,7 @@
         android:id="@+id/imgLogo"
         android:layout_width="96dp"
         android:layout_height="96dp"
+        app:tint="@color/verde_primario"
         android:src="@drawable/baseline_account_balance_wallet_24"
         android:contentDescription="Icono de gastos"
         app:layout_constraintTop_toTopOf="parent"
