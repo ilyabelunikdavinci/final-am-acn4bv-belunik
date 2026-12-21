@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Resumen por categoría"
+            android:text="@string/titulo_resumen"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -24,14 +24,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Total del mes"
+            android:text="@string/label_total_mes"
             android:textSize="18sp" />
 
         <TextView
             android:id="@+id/txtTotalResumen"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$ 0"
+            android:text="@string/total_inicial"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -55,7 +55,7 @@
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Volver" />
+            android:text="@string/btn_volver"/>
 
     </LinearLayout>
 

@@ -31,21 +31,21 @@ public class ResumenActivity extends AppCompatActivity {
         LinearLayout layoutResumen = findViewById(R.id.layoutResumen);
         Button btnVolver = findViewById(R.id.btnVolver);
 
-        // 1. Достаём данные из посылки (твои строки!)
+        // 1. Obtener los datos enviados desde la pantalla principal
         ArrayList<String> categorias = getIntent().getStringArrayListExtra("categorias");
         double[] montos = getIntent().getDoubleArrayExtra("montos");
         double total = getIntent().getDoubleExtra("total", 0);
 
         txtTotalResumen.setText(formatear(total));
 
-        // 2. Если трат ещё нет — показываем сообщение
+        // 2. Si todavía no hay gastos, mostrar un mensaje
         if (categorias == null || categorias.isEmpty()) {
             TextView vacio = new TextView(this);
-            vacio.setText("Todavía no hay gastos cargados");
+            vacio.setText(getString(R.string.msg_sin_gastos));;
             vacio.setTextSize(16);
             layoutResumen.addView(vacio);
         } else {
-            // 3. Складываем суммы по категориям
+            // 3. Sumar los montos por categoría
             LinkedHashMap<String, Double> sumas = new LinkedHashMap<>();
             for (int i = 0; i < categorias.size(); i++) {
                 String cat = categorias.get(i);
@@ -53,13 +53,13 @@ public class ResumenActivity extends AppCompatActivity {
                 sumas.put(cat, anterior + montos[i]);
             }
 
-            // 4. Для каждой категории — строка и полоска
+            // 4. Para cada categoría: una fila y una barra
             for (Map.Entry<String, Double> fila : sumas.entrySet()) {
                 String cat = fila.getKey();
                 double suma = fila.getValue();
                 int porcentaje = (int) Math.round(suma * 100 / total);
 
-                // Строка: «Comida (40%)  ........  $ 1.200,00»
+                // Fila: «Comida (40%)  ........  $ 1.200,00»
                 LinearLayout filaLayout = new LinearLayout(this);
                 filaLayout.setOrientation(LinearLayout.HORIZONTAL);
                 filaLayout.setPadding(0, 24, 0, 4);
@@ -74,7 +74,7 @@ public class ResumenActivity extends AppCompatActivity {
                 filaLayout.addView(icono);
 
                 TextView txtCat = new TextView(this);
-                txtCat.setText(cat + " (" + porcentaje + "%)");
+                txtCat.setText(getString(R.string.formato_categoria_porcentaje, cat, porcentaje));
                 txtCat.setTextSize(16);
                 txtCat.setLayoutParams(new LinearLayout.LayoutParams(
                         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -86,7 +86,7 @@ public class ResumenActivity extends AppCompatActivity {
                 filaLayout.addView(txtCat);
                 filaLayout.addView(txtSuma);
 
-                // Полоска: насколько заполнена = процент
+                // Barra: se llena según el porcentaje
                 ProgressBar barra = new ProgressBar(this, null,
                         android.R.attr.progressBarStyleHorizontal);
                 barra.setMax(100);
@@ -97,7 +97,7 @@ public class ResumenActivity extends AppCompatActivity {
             }
         }
 
-        // 5. Кнопка «Volver»
+        // 5. Botón «Volver»
         btnVolver.setOnClickListener(v -> finish());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -108,7 +108,7 @@ public class ResumenActivity extends AppCompatActivity {
     }
 
     private String formatear(double valor) {
-        return "$ " + String.format(Locale.forLanguageTag("es-AR"), "%,.2f", valor);
+        return getString(R.string.formato_monto, String.format(Locale.forLanguageTag("es-AR"), "%,.2f", valor));
     }
 
     private int obtenerIcono(String categoria) {

@@ -115,16 +115,8 @@ public class MainActivity extends AppCompatActivity {
             finish();
         });
 
-        btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
-        btnCerrarSesion.setOnClickListener(v -> {
-            // cerrar la sesión y volver a la pantalla de login
-            FirebaseAuth.getInstance().signOut();
-            Intent intent = new Intent(this, LoginActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
         cargarGastos();
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -138,11 +130,11 @@ public class MainActivity extends AppCompatActivity {
         String texto = edAmount.getText().toString().trim();
 
         if (description.isEmpty()) {
-            edDescription.setError("Escribí una descripción");
+            edDescription.setError(getString(R.string.error_descripcion_vacia));
             return;
         }
         if (texto.isEmpty()) {
-            edAmount.setError("Ingresá un monto");
+            edAmount.setError(getString(R.string.error_monto_vacio));
             return;
         }
 
@@ -150,11 +142,11 @@ public class MainActivity extends AppCompatActivity {
         try {
             amount = Double.parseDouble(texto.replace(",", "."));
         } catch (NumberFormatException e) {
-            edAmount.setError("Monto inválido");
+            edAmount.setError(getString(R.string.error_monto_invalido));
             return;
         }
         if (amount <= 0) {
-            edAmount.setError("El monto debe ser mayor a 0");
+            edAmount.setError(getString(R.string.error_monto_cero));
             return;
         }
 
@@ -168,9 +160,9 @@ public class MainActivity extends AppCompatActivity {
         db.collection("usuarios").document(uid).collection("gastos")
                 .add(gasto)
                 .addOnSuccessListener(ref ->
-                        Toast.makeText(this, "Gasto guardado", Toast.LENGTH_SHORT).show())
+                        Toast.makeText(this, getString(R.string.msg_gasto_guardado), Toast.LENGTH_SHORT).show())
                 .addOnFailureListener(e ->
-                        Toast.makeText(this, "Error al guardar: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                        Toast.makeText(this, getString(R.string.msg_error_guardar, e.getMessage()) + e.getMessage(), Toast.LENGTH_LONG).show());
 
         edDescription.setText("");
         edAmount.setText("");
@@ -190,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this, "Error al cargar: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                        Toast.makeText(this, getString(R.string.msg_error_cargar, e.getMessage()) + e.getMessage(), Toast.LENGTH_LONG).show());
     }
 
     private void mostrarGasto(Gasto gasto) {
@@ -212,6 +204,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String formatear(double valor) {
-        return "$ " + String.format(Locale.forLanguageTag("es-AR"), "%,.2f", valor);
+        return getString(R.string.formato_monto, String.format(Locale.forLanguageTag("es-AR"), "%,.2f", valor));
     }
 }
