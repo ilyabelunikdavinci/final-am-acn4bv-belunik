@@ -101,9 +101,9 @@ public class MainActivity extends AppCompatActivity {
             }
 
             Intent intent = new Intent(this, ResumenActivity.class);
-            intent.putStringArrayListExtra("categorias", listaCategorias);
-            intent.putExtra("montos", montos);
-            intent.putExtra("total", total);
+            intent.putStringArrayListExtra(ResumenActivity.EXTRA_CATEGORIAS, listaCategorias);
+            intent.putExtra(ResumenActivity.EXTRA_MONTOS, montos);
+            intent.putExtra(ResumenActivity.EXTRA_TOTAL, total);
             startActivity(intent);
         });
 

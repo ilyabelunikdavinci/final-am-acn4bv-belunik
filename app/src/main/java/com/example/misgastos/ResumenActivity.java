@@ -22,6 +22,11 @@ import java.util.Map;
 
 public class ResumenActivity extends AppCompatActivity {
 
+    // claves para pasar datos a esta pantalla
+    public static final String EXTRA_CATEGORIAS = "categorias";
+    public static final String EXTRA_MONTOS = "montos";
+    public static final String EXTRA_TOTAL = "total";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,9 +38,9 @@ public class ResumenActivity extends AppCompatActivity {
         Button btnVolver = findViewById(R.id.btnVolver);
 
         // 1. Obtener los datos enviados desde la pantalla principal
-        ArrayList<String> categorias = getIntent().getStringArrayListExtra("categorias");
-        double[] montos = getIntent().getDoubleArrayExtra("montos");
-        double total = getIntent().getDoubleExtra("total", 0);
+        ArrayList<String> categorias = getIntent().getStringArrayListExtra(EXTRA_CATEGORIAS);
+        double[] montos = getIntent().getDoubleArrayExtra(EXTRA_MONTOS);
+        double total = getIntent().getDoubleExtra(EXTRA_TOTAL, 0);
 
         txtTotalResumen.setText(formatear(total));
 
