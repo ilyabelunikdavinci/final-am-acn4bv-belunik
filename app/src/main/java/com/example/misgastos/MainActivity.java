@@ -24,6 +24,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import java.text.NumberFormat;
+import java.text.ParseException;
 import java.util.Locale;
 import java.util.ArrayList;
 
@@ -140,8 +142,10 @@ public class MainActivity extends AppCompatActivity {
 
         double amount;
         try {
-            amount = Double.parseDouble(texto.replace(",", "."));
-        } catch (NumberFormatException e) {
+            // leer el monto con el formato argentino, por ejemplo 1.000,50
+            NumberFormat formato = NumberFormat.getInstance(Locale.forLanguageTag("es-AR"));
+            amount = formato.parse(texto).doubleValue();
+        } catch (ParseException e) {
             edAmount.setError(getString(R.string.error_monto_invalido));
             return;
         }
