@@ -1,71 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="@dimen/espacio_grande">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/espacio_grande">
+    <!-- Encabezado -->
+    <TextView
+        android:id="@+id/txtTituloResumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_resumen"
+        android:textSize="@dimen/texto_titulo"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Título -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/titulo_resumen"
-            android:textSize="@dimen/texto_titulo"
-            android:textStyle="bold" />
+    <TextView
+        android:id="@+id/txtLabelTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_grande"
+        android:text="@string/label_total_mes"
+        android:textSize="@dimen/texto_subtitulo"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloResumen"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Total -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_grande"
-            android:text="@string/label_total_mes"
-            android:textSize="@dimen/texto_subtitulo" />
+    <TextView
+        android:id="@+id/txtTotalResumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/total_inicial"
+        android:textSize="@dimen/texto_total"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/txtLabelTotal"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <TextView
-            android:id="@+id/txtTotalResumen"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/total_inicial"
-            android:textSize="@dimen/texto_total"
-            android:textStyle="bold" />
+    <!-- Total en dólares (cotización traída desde una URL con Retrofit) -->
+    <TextView
+        android:id="@+id/txtTotalUsd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/msg_cargando_cotizacion"
+        android:textColor="@color/texto_secundario"
+        android:textSize="@dimen/texto_normal"
+        app:layout_constraintTop_toBottomOf="@id/txtTotalResumen"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Total en dólares (cotización traída desde una URL con Retrofit) -->
-        <TextView
-            android:id="@+id/txtTotalUsd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/msg_cargando_cotizacion"
-            android:textColor="@color/texto_secundario"
-            android:textSize="@dimen/texto_normal" />
+    <!-- Contenido: categorías con barras, entre el total y el botón -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/espacio_normal"
+        android:layout_marginBottom="@dimen/espacio_normal"
+        app:layout_constraintTop_toBottomOf="@id/txtTotalUsd"
+        app:layout_constraintBottom_toTopOf="@id/btnVolver"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Lista de categorías con barras -->
-        <ScrollView
+        <LinearLayout
+            android:id="@+id/layoutResumen"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="@dimen/espacio_normal">
-
-            <LinearLayout
-                android:id="@+id/layoutResumen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
-        </ScrollView>
-
-        <!-- Volver -->
-        <Button
-            android:id="@+id/btnVolver"
-            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_volver"/>
+            android:orientation="vertical" />
 
-    </LinearLayout>
+    </ScrollView>
+
+    <!-- Botón abajo de todo -->
+    <Button
+        android:id="@+id/btnVolver"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_volver"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
