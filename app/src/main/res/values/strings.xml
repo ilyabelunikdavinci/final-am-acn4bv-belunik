@@ -1,6 +1,40 @@
 <resources>
     <string name="app_name">Mis gastos</string>
 
+    <!-- Pantalla de login -->
+    <string name="hint_email">Ingresa tu e-mail</string>
+    <string name="hint_password">Ingresa tu contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="error_email_vacio">Escribí tu e-mail</string>
+    <string name="error_password_vacia">Escribí tu contraseña</string>
+    <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="msg_cuenta_creada">Cuenta creada correctamente</string>
+    <string name="msg_bienvenido">Bienvenido</string>
+    <string name="msg_error">Error: %1$s</string>
+
+    <!-- Pantalla principal -->
+    <string name="desc_icono_gastos">Icono de gastos</string>
+    <string name="subtitulo_gastos_mes">Gastos del mes</string>
+    <string name="total_inicial">$ 0,00</string>
+    <string name="hint_descripcion">Descripción</string>
+    <string name="hint_monto">Monto del gasto</string>
+    <string name="label_categoria">Categoría:</string>
+    <string name="moneda_ars">ARS</string>
+    <string name="hint_comentario">Comentario (opcional)</string>
+    <string name="btn_agregar_gasto">Agregar gasto</string>
+    <string name="btn_ver_resumen">Ver resumen por categoría</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="titulo_movimientos">Movimientos</string>
+    <string name="error_descripcion_vacia">Escribí una descripción</string>
+    <string name="error_monto_vacio">Ingresá un monto</string>
+    <string name="error_monto_invalido">Monto inválido</string>
+    <string name="error_monto_cero">El monto debe ser mayor a 0</string>
+    <string name="msg_gasto_guardado">Gasto guardado</string>
+    <string name="msg_error_guardar">Error al guardar: %1$s</string>
+    <string name="msg_error_cargar">Error al cargar: %1$s</string>
+    <string name="formato_monto">$ %1$s</string>
+
     <string-array name="categorias">
         <item>Comida</item>
         <item>Transporte</item>

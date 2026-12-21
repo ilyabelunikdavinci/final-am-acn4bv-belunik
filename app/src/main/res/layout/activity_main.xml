@@ -18,13 +18,13 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="8dp"
             android:src="@drawable/baseline_account_balance_wallet_24"
-            android:contentDescription="Icono de gastos" />
+            android:contentDescription="@string/desc_icono_gastos"/>
 
         <!-- Título -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mis gastos"
+            android:text="@string/app_name"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Gastos del mes"
+            android:text="@string/subtitulo_gastos_mes"
             android:textSize="18sp" />
 
         <!-- Total de gastos -->
@@ -41,7 +41,7 @@
             android:id="@+id/txtTotal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$ 0"
+            android:text="@string/total_inicial"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -49,7 +49,7 @@
             android:id="@+id/edDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Descripción"
+            android:hint="@string/hint_descripcion"
             android:inputType="text" />
 
         <!-- Ingreso del monto -->
@@ -58,7 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="Monto del gasto"
+            android:hint="@string/hint_monto"
             android:inputType="numberDecimal"
             android:autofillHints="none" />
 
@@ -73,7 +73,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Categoría:"
+                android:text="@string/label_categoria"
                 android:textSize="16sp" />
 
             <Spinner
@@ -86,7 +86,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ARS"
+                android:text="@string/moneda_ars"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Comentario (opcional)"
+            android:hint="@string/hint_comentario"
             android:inputType="text"
             android:visibility="gone" />
 
@@ -108,7 +108,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Agregar gasto" />
+            android:text="@string/btn_agregar_gasto"/>
 
         <!-- Botón para ir a la segunda pantalla -->
         <Button
@@ -117,7 +117,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Ver resumen por categoría" />
+            android:text="@string/btn_ver_resumen"/>
 
         <!-- Botón para cerrar la sesión -->
         <Button
@@ -125,14 +125,14 @@
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cerrar sesión" />
+            android:text="@string/btn_cerrar_sesion"/>
 
         <!-- Título de movimientos -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Movimientos"
+            android:text="@string/titulo_movimientos"
             android:textSize="20sp"
             android:textStyle="bold" />
 

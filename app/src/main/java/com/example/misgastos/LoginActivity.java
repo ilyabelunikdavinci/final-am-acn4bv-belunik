@@ -58,29 +58,29 @@ public class LoginActivity extends AppCompatActivity {
         String password = edPassword.getText().toString();
 
         if (email.isEmpty()) {
-            edEmail.setError("Escribí tu e-mail");
+            edEmail.setError(getString(R.string.error_email_vacio));
             return;
         }
         if (password.isEmpty()) {
-            edPassword.setError("Escribí tu contraseña");
+            edPassword.setError(getString(R.string.error_password_vacia));
             return;
         }
         if (password.length()<6) {
-            edPassword.setError("La contraseña debe tener al menos 6 caracteres");
+            edPassword.setError(getString(R.string.error_password_corta));
             return;
         }
         auth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
                         // registro exitoso
-                        Toast.makeText(this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.msg_cuenta_creada), Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(this, MainActivity.class);
                         startActivity(intent);
                         finish();
                     } else {
                         // hubo un error al registrar
                         String mensaje = task.getException().getMessage();
-                        Toast.makeText(this, "Error: " + mensaje, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.msg_error, mensaje), Toast.LENGTH_LONG).show();
                     }
                 });
     }
@@ -89,25 +89,25 @@ public class LoginActivity extends AppCompatActivity {
         String password = edPassword.getText().toString();
 
         if (email.isEmpty()) {
-            edEmail.setError("Escribí tu e-mail");
+            edEmail.setError(getString(R.string.error_email_vacio));
             return;
         }
         if (password.isEmpty()) {
-            edPassword.setError("Escribí tu contraseña");
+            edPassword.setError(getString(R.string.error_password_vacia));
             return;
         }
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
                         // inicio de sesión exitoso
-                        Toast.makeText(this, "Bienvenido", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.msg_bienvenido), Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(this, MainActivity.class);
                         startActivity(intent);
                         finish();
                     } else {
                         // error al iniciar sesión
                         String mensaje = task.getException().getMessage();
-                        Toast.makeText(this, "Error: " + mensaje, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.msg_error, mensaje), Toast.LENGTH_LONG).show();
                     }
                 });
 }   }
