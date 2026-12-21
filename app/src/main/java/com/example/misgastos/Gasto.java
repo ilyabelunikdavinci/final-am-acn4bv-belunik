@@ -1,8 +1,11 @@
 package com.example.misgastos;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.firebase.firestore.DocumentId;
 
-public class Gasto {
+public class Gasto implements Parcelable {
 
     private String categoria;
     private String descripcion;
@@ -70,4 +73,46 @@ public class Gasto {
     public void setId(String id) {
         this.id = id;
     }
+
+
+    // ----- Parcelable: para pasar un Gasto entre pantallas -----
+
+    // reconstruir el gasto leyendo los valores en el mismo orden en que se escribieron
+    protected Gasto(Parcel in) {
+        id = in.readString();
+        categoria = in.readString();
+        descripcion = in.readString();
+        comentario = in.readString();
+        monto = in.readDouble();
+        fecha = in.readLong();
+    }
+
+    // escribir los valores del gasto en el paquete
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(id);
+        dest.writeString(categoria);
+        dest.writeString(descripcion);
+        dest.writeString(comentario);
+        dest.writeDouble(monto);
+        dest.writeLong(fecha);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // "fábrica" que Android usa para crear el Gasto en la otra pantalla
+    public static final Creator<Gasto> CREATOR = new Creator<Gasto>() {
+        @Override
+        public Gasto createFromParcel(Parcel in) {
+            return new Gasto(in);
+        }
+
+        @Override
+        public Gasto[] newArray(int size) {
+            return new Gasto[size];
+        }
+    };
 }
