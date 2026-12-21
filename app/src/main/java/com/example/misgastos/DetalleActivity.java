@@ -76,7 +76,10 @@ public class DetalleActivity extends AppCompatActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            // sumar el margen propio de la pantalla al espacio de las barras del sistema
+            int margen = getResources().getDimensionPixelSize(R.dimen.espacio_grande);
+            v.setPadding(systemBars.left + margen, systemBars.top + margen,
+                    systemBars.right + margen, systemBars.bottom + margen);
             return insets;
         });
     }

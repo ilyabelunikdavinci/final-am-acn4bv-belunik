@@ -1,166 +1,199 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="@dimen/espacio_grande">
 
+    <!-- Avatar del usuario, cargado desde una URL con Glide -->
+    <ImageView
+        android:id="@+id/imgAvatar"
+        android:layout_width="@dimen/icono_medio"
+        android:layout_height="@dimen/icono_medio"
+        android:contentDescription="@string/desc_avatar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgIcono"
+        android:layout_width="@dimen/icono_medio"
+        android:layout_height="@dimen/icono_medio"
+        android:contentDescription="@string/desc_icono_gastos"
+        android:src="@drawable/baseline_account_balance_wallet_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/verde_primario" />
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:text="@string/app_name"
+        android:textSize="@dimen/texto_titulo"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgIcono" />
+
+    <!-- Subtítulo -->
+    <TextView
+        android:id="@+id/txtSubtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_grande"
+        android:text="@string/subtitulo_gastos_mes"
+        android:textSize="@dimen/texto_subtitulo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo" />
+
+    <!-- Total de gastos -->
+    <TextView
+        android:id="@+id/txtTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/total_inicial"
+        android:textSize="@dimen/texto_total"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtSubtitulo" />
+
+    <EditText
+        android:id="@+id/edDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_normal"
+        android:hint="@string/hint_descripcion"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTotal" />
+
+    <!-- Ingreso del monto -->
+    <EditText
+        android:id="@+id/edAmount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_normal"
+        android:autofillHints="none"
+        android:digits="0123456789.,"
+        android:hint="@string/hint_monto"
+        android:inputType="numberDecimal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edDescription" />
+
+    <!-- Fila horizontal: categoría + moneda -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/espacio_grande">
+        android:id="@+id/layoutCategoria"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_medio"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edAmount">
 
-        <!-- Avatar del usuario, cargado desde una URL con Glide -->
-        <ImageView
-            android:id="@+id/imgAvatar"
-            android:layout_width="@dimen/icono_medio"
-            android:layout_height="@dimen/icono_medio"
-            android:layout_gravity="end"
-            android:contentDescription="@string/desc_avatar" />
-
-        <ImageView
-            android:layout_width="@dimen/icono_medio"
-            android:layout_height="@dimen/icono_medio"
-            app:tint="@color/verde_primario"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="@dimen/espacio_chico"
-            android:src="@drawable/baseline_account_balance_wallet_24"
-            android:contentDescription="@string/desc_icono_gastos"/>
-
-        <!-- Título -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="@dimen/texto_titulo"
+            android:text="@string/label_categoria"
+            android:textSize="@dimen/texto_normal" />
+
+        <Spinner
+            android:id="@+id/spCategoria"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espacio_chico"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/moneda_ars"
+            android:textSize="@dimen/texto_normal"
             android:textStyle="bold" />
-
-        <!-- Subtítulo -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_grande"
-            android:text="@string/subtitulo_gastos_mes"
-            android:textSize="@dimen/texto_subtitulo" />
-
-        <!-- Total de gastos -->
-        <TextView
-            android:id="@+id/txtTotal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/total_inicial"
-            android:textSize="@dimen/texto_total"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_descripcion"
-            android:inputType="text" />
-
-        <!-- Ingreso del monto -->
-        <EditText
-            android:id="@+id/edAmount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_normal"
-            android:hint="@string/hint_monto"
-            android:inputType="numberDecimal"
-            android:digits="0123456789.,"
-            android:autofillHints="none" />
-
-        <!-- Fila horizontal: categoría + moneda -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="@dimen/espacio_medio">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/label_categoria"
-                android:textSize="@dimen/texto_normal" />
-
-            <Spinner
-                android:id="@+id/spCategoria"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/espacio_chico" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/moneda_ars"
-                android:textSize="@dimen/texto_normal"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-        <!-- Comentario: solo visible si la categoría es "Otros" -->
-        <EditText
-            android:id="@+id/edComentario"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_chico"
-            android:hint="@string/hint_comentario"
-            android:inputType="text"
-            android:visibility="gone" />
-
-        <!-- Botón -->
-        <Button
-            android:id="@+id/btnAdd"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_medio"
-            android:text="@string/btn_agregar_gasto"/>
-
-        <!-- Botón para ir a la segunda pantalla -->
-        <Button
-            android:id="@+id/btnResumen"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_chico"
-            android:text="@string/btn_ver_resumen"/>
-
-        <!-- Botón para cerrar la sesión -->
-        <Button
-            android:id="@+id/btnCerrarSesion"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_cerrar_sesion"/>
-
-        <!-- Título de movimientos -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_extra"
-            android:text="@string/titulo_movimientos"
-            android:textSize="@dimen/texto_seccion"
-            android:textStyle="bold" />
-
-        <!-- Lista desplazable -->
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="@dimen/espacio_medio">
-
-            <LinearLayout
-                android:id="@+id/layoutMovimientos"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
-        </ScrollView>
 
     </LinearLayout>
+
+    <!-- Comentario: solo visible si la categoría es "Otros" -->
+    <EditText
+        android:id="@+id/edComentario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:autofillHints="none"
+        android:hint="@string/hint_comentario"
+        android:inputType="text"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutCategoria" />
+
+    <!-- Botones -->
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_medio"
+        android:text="@string/btn_agregar_gasto"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edComentario" />
+
+    <Button
+        android:id="@+id/btnResumen"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:text="@string/btn_ver_resumen"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAdd" />
+
+    <Button
+        android:id="@+id/btnCerrarSesion"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_cerrar_sesion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnResumen" />
+
+    <!-- Título de movimientos -->
+    <TextView
+        android:id="@+id/txtTituloMovimientos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_extra"
+        android:text="@string/titulo_movimientos"
+        android:textSize="@dimen/texto_seccion"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnCerrarSesion" />
+
+    <!-- Lista desplazable: ocupa el espacio que queda hasta el fondo -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/espacio_medio"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloMovimientos">
+
+        <LinearLayout
+            android:id="@+id/layoutMovimientos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
