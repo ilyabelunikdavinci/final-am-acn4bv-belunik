@@ -35,6 +35,15 @@
             android:textSize="@dimen/texto_total"
             android:textStyle="bold" />
 
+        <!-- Total en dólares (cotización traída desde una URL con Retrofit) -->
+        <TextView
+            android:id="@+id/txtTotalUsd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/msg_cargando_cotizacion"
+            android:textColor="@color/texto_secundario"
+            android:textSize="@dimen/texto_normal" />
+
         <!-- Lista de categorías con barras -->
         <ScrollView
             android:layout_width="match_parent"

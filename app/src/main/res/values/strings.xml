@@ -42,6 +42,9 @@
     <string name="btn_volver">Volver</string>
     <string name="msg_sin_gastos">Todavía no hay gastos cargados</string>
     <string name="formato_categoria_porcentaje">%1$s (%2$d%%)</string>
+    <string name="formato_total_usd">≈ US$ %1$s (dólar %2$s: %3$s)</string>
+    <string name="msg_cargando_cotizacion">Cargando cotización del dólar…</string>
+    <string name="msg_error_cotizacion">No se pudo obtener la cotización del dólar</string>
 
     <!-- Pantalla de detalle -->
     <string name="titulo_detalle">Detalle del gasto</string>

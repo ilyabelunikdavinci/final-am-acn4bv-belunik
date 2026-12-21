@@ -21,12 +21,21 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
+
 public class ResumenActivity extends AppCompatActivity {
 
     // claves para pasar datos a esta pantalla
     public static final String EXTRA_CATEGORIAS = "categorias";
     public static final String EXTRA_MONTOS = "montos";
     public static final String EXTRA_TOTAL = "total";
+
+    // dirección base de la API de cotizaciones
+    private static final String URL_DOLAR_API = "https://dolarapi.com/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +58,10 @@ public class ResumenActivity extends AppCompatActivity {
         double total = getIntent().getDoubleExtra(EXTRA_TOTAL, 0);
 
         txtTotalResumen.setText(formatear(total));
+
+        // mostrar el total también en dólares
+        TextView txtTotalUsd = findViewById(R.id.txtTotalUsd);
+        cargarCotizacion(total, txtTotalUsd);
 
         // 2. Si todavía no hay gastos, mostrar un mensaje
         if (categorias == null || categorias.isEmpty()) {
@@ -116,6 +129,36 @@ public class ResumenActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+    }
+    // traer la cotización del dólar desde dolarapi.com con Retrofit
+    private void cargarCotizacion(double total, TextView txtTotalUsd) {
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl(URL_DOLAR_API)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+        DolarApi api = retrofit.create(DolarApi.class);
+
+        // enqueue: el pedido se hace en segundo plano y la respuesta llega después
+        api.obtenerDolarOficial().enqueue(new Callback<Cotizacion>() {
+            @Override
+            public void onResponse(Call<Cotizacion> call, Response<Cotizacion> response) {
+                Cotizacion cotizacion = response.body();
+                if (response.isSuccessful() && cotizacion != null && cotizacion.getVenta() > 0) {
+                    double totalUsd = total / cotizacion.getVenta();
+                    String usd = String.format(Locale.forLanguageTag("es-AR"), "%,.2f", totalUsd);
+                    txtTotalUsd.setText(getString(R.string.formato_total_usd,
+                            usd, cotizacion.getNombre(), formatear(cotizacion.getVenta())));
+                } else {
+                    txtTotalUsd.setText(R.string.msg_error_cotizacion);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Cotizacion> call, Throwable t) {
+                // sin internet o el servidor no respondió
+                txtTotalUsd.setText(R.string.msg_error_cotizacion);
+            }
         });
     }
 
