@@ -15,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -111,22 +112,24 @@ public class ResumenActivity extends AppCompatActivity {
         return getString(R.string.formato_monto, String.format(Locale.forLanguageTag("es-AR"), "%,.2f", valor));
     }
 
+    // íconos en el mismo orden que R.array.categorias
+    private static final int[] ICONOS = {
+            R.drawable.ic_comida,
+            R.drawable.ic_transporte,
+            R.drawable.ic_servicios,
+            R.drawable.ic_salud,
+            R.drawable.ic_educacion,
+            R.drawable.ic_ocio,
+            R.drawable.ic_otros
+    };
+
     private int obtenerIcono(String categoria) {
-        switch (categoria) {
-            case "Comida":
-                return R.drawable.ic_comida;
-            case "Transporte":
-                return R.drawable.ic_transporte;
-            case "Servicios":
-                return R.drawable.ic_servicios;
-            case "Salud":
-                return R.drawable.ic_salud;
-            case "Educación":
-                return R.drawable.ic_educacion;
-            case "Ocio":
-                return R.drawable.ic_ocio;
-            default:
-                return R.drawable.ic_otros;
+        // buscar la posición de la categoría en la lista de strings.xml
+        String[] categorias = getResources().getStringArray(R.array.categorias);
+        int posicion = Arrays.asList(categorias).indexOf(categoria);
+        if (posicion >= 0 && posicion < ICONOS.length) {
+            return ICONOS[posicion];
         }
+        return R.drawable.ic_otros;
     }
 }

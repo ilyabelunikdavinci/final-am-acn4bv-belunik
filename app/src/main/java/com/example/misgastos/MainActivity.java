@@ -30,7 +30,8 @@ import java.util.Locale;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
-
+    // posición de "Otros" en R.array.categorias (empieza en 0)
+    private static final int POSICION_OTROS = 6;
     Spinner spCategoria;
     Button btnAdd;
     Button btnResumen;
@@ -77,8 +78,7 @@ public class MainActivity extends AppCompatActivity {
         spCategoria.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String elegida = parent.getItemAtPosition(position).toString();
-                if (elegida.equals("Otros")) {
+                if (position == POSICION_OTROS) {
                     edComentario.setVisibility(View.VISIBLE);
                 } else {
                     edComentario.setVisibility(View.GONE);
